@@ -4,23 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>제주도 1박 2일 아카이브 여행</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet" />
+  <!-- 고딕 스타일에 최적화된 Inter 및 Noto Sans KR 서체 로드 -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #12161a;
-      --bg-card: #1a2026;
-      --border-color: #2c353f;
-      --text-primary: #f1f3f5;
-      --text-muted: #868e96;
-      --accent-gold: #d4af37;
+      --bg-white: #ffffff;
+      --bg-light: #f8f9fa;
+      --border-color: #e9ecef;
+      --border-dark: #dee2e6;
+      --text-main: #1e242b;
+      --text-muted: #6c757d;
+      --accent-point: #343a40;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       font-family: 'Noto Sans KR', sans-serif;
-      background: var(--bg-dark);
-      color: var(--text-primary);
+      background: var(--bg-white);
+      color: var(--text-main);
       overflow-x: hidden;
       letter-spacing: -0.02em;
     }
@@ -38,6 +40,7 @@
       border-bottom: 1px solid var(--border-color);
     }
 
+    /* 미니멀한 그리드 모티프 선 (라이트 버전) */
     .hero::before {
       content: '';
       position: absolute; inset: 0;
@@ -45,63 +48,68 @@
                         linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
       background-size: 100px 100px;
       background-position: center;
-      opacity: 0.15;
+      opacity: 0.6;
       pointer-events: none;
     }
 
     .hero-badge {
       display: inline-block;
-      font-family: 'Cinzel', serif;
-      font-size: 13px;
-      letter-spacing: 5px;
-      color: var(--accent-gold);
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      color: var(--text-muted);
       margin-bottom: 24px;
       animation: fadeDown 0.8s ease both;
     }
 
     .hero-title {
-      font-family: 'Nanum Myeongjo', serif;
-      font-size: clamp(2.5rem, 7vw, 4.5rem);
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
       font-weight: 700;
       line-height: 1.3;
-      color: var(--text-primary);
+      color: var(--text-main);
       margin-bottom: 24px;
       animation: fadeDown 0.9s ease 0.1s both;
     }
 
     .hero-title span { 
-      font-size: 0.4em; 
+      font-size: 0.38em; 
       display: block; 
-      font-family: 'Cinzel', serif; 
-      letter-spacing: 6px; 
+      font-family: 'Noto Sans KR', sans-serif; 
+      letter-spacing: 2px; 
       color: var(--text-muted);
-      margin-top: 12px;
+      margin-top: 14px;
       font-weight: 400;
     }
 
     .hero-date {
-      font-family: 'Cinzel', serif;
+      font-family: 'Inter', sans-serif;
       font-size: 0.95rem;
-      color: var(--text-muted);
-      letter-spacing: 3px;
+      font-weight: 500;
+      color: var(--text-main);
+      letter-spacing: 2px;
       margin-bottom: 40px;
       animation: fadeDown 1s ease 0.2s both;
     }
 
     .hero-notice {
-      border: 1px solid #c92a2a;
-      background: rgba(199, 42, 42, 0.05);
-      color: #ffc9c9;
+      border: 1px solid #ffe3e3;
+      background: #fff5f5;
+      color: #c92a2a;
       padding: 12px 24px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       margin-bottom: 56px;
       animation: fadeDown 1s ease 0.25s both;
     }
 
     .hero-cards {
       display: flex;
-      border: 1px solid var(--border-color);
+      border: 1px solid var(--border-dark);
+      background: var(--bg-white);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
       animation: fadeDown 1s ease 0.3s both;
+      position: relative;
+      z-index: 10;
     }
 
     .day-card-btn {
@@ -112,26 +120,27 @@
       background: transparent;
       border: none;
       cursor: pointer;
-      transition: background 0.3s;
+      transition: background 0.2s;
       text-decoration: none;
       min-width: 180px;
     }
 
-    .day-card-btn:not(:last-child) { border-right: 1px solid var(--border-color); }
-    .day-card-btn:hover { background: rgba(255, 255, 255, 0.03); }
+    .day-card-btn:not(:last-child) { border-right: 1px solid var(--border-dark); }
+    .day-card-btn:hover { background: var(--bg-light); }
 
     .day-card-btn .day-num {
-      font-family: 'Cinzel', serif;
+      font-family: 'Inter', sans-serif;
       font-size: 11px;
-      letter-spacing: 3px;
-      color: var(--accent-gold);
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--text-muted);
       margin-bottom: 8px;
     }
 
     .day-card-btn .day-label {
-      font-family: 'Nanum Myeongjo', serif;
-      font-size: 1.25rem;
-      color: var(--text-primary);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
       margin-bottom: 6px;
     }
 
@@ -148,25 +157,25 @@
 
     .section-tag {
       display: inline-block;
-      font-family: 'Cinzel', serif;
-      font-size: 12px;
-      letter-spacing: 4px;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
       color: var(--text-muted);
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .section-title {
-      font-family: 'Nanum Myeongjo', serif;
-      font-size: clamp(1.8rem, 4vw, 2.5rem);
-      font-weight: 400;
-      color: var(--text-primary);
-      margin-bottom: 24px;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 20px;
     }
 
     .section-desc {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: var(--text-muted);
-      line-height: 2;
+      line-height: 1.8;
       max-width: 600px;
       margin: 0 auto 48px;
     }
@@ -175,47 +184,48 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 1px;
-      background: var(--border-color);
-      border: 1px solid var(--border-color);
+      background: var(--border-dark);
+      border: 1px solid var(--border-dark);
     }
 
     .cost-pill {
-      background: var(--bg-dark);
+      background: var(--bg-white);
       padding: 20px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
-    .cost-pill .title { color: var(--text-muted); font-size: 0.8rem; }
-    .cost-pill .amt { font-family: 'Nanum Myeongjo', serif; font-weight: 700; color: var(--accent-gold); }
+    .cost-pill .title { color: var(--text-muted); font-size: 0.78rem; }
+    .cost-pill .amt { font-weight: 700; color: var(--text-main); }
 
     /* ── DAY SECTION & TIMELINE ── */
-    .day-section { border-bottom: 1px solid var(--border-color); }
-    .day-header { padding: 100px 24px 60px; text-align: center; }
+    .day-section { border-bottom: 1px solid var(--border-color); background: var(--bg-light); }
+    .day-header { padding: 90px 24px 50px; text-align: center; }
 
     .day-header .day-num-big {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(3rem, 8vw, 4.5rem);
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(2.8rem, 8vw, 4rem);
+      font-weight: 700;
       line-height: 1;
-      letter-spacing: 4px;
-      margin-bottom: 16px;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
       color: transparent;
-      -webkit-text-stroke: 1px rgba(255,255,255,0.2);
+      -webkit-text-stroke: 1px var(--border-dark);
     }
 
     .day-header .day-sub {
-      font-family: 'Nanum Myeongjo', serif;
-      font-size: 1.1rem;
-      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text-main);
     }
 
     .timeline {
       max-width: 800px;
       margin: 0 auto;
-      padding: 0 24px 100px;
+      padding: 0 24px 90px;
       position: relative;
     }
 
@@ -225,96 +235,101 @@
       left: 110px;
       top: 0; bottom: 0;
       width: 1px;
-      background: var(--border-color);
+      background: var(--border-dark);
     }
 
     .timeline-item {
       display: flex;
       gap: 40px;
-      border-bottom: 1px solid rgba(44, 53, 63, 0.5);
-      padding: 24px 0;
+      border-bottom: 1px solid var(--border-color);
+      padding: 22px 0;
     }
 
     .tl-time {
       min-width: 70px;
       text-align: right;
-      font-family: 'Cinzel', serif;
+      font-family: 'Inter', sans-serif;
       font-size: 0.85rem;
+      font-weight: 500;
       color: var(--text-muted);
       padding-top: 4px;
     }
 
     .tl-dot-wrap { display: flex; align-items: flex-start; padding-top: 8px; position: relative; z-index: 1; }
-    .tl-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-muted); margin-left: -3px; }
-    .timeline-item:hover .tl-dot { background: var(--accent-gold); box-shadow: 0 0 8px var(--accent-gold); }
+    .tl-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--border-dark); margin-left: -3px; transition: background 0.2s; }
+    .timeline-item:hover .tl-dot { background: var(--text-main); }
 
     .tl-card { flex: 1; background: transparent; cursor: pointer; }
 
+    /* 요청사항: 각 일정을 소개하는 장소 글씨 크기를 소폭 축소 (1.15rem -> 1.05rem) */
     .tl-card-title {
-      font-family: 'Nanum Myeongjo', serif;
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 8px;
+      color: var(--text-main);
+      margin-bottom: 6px;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .tl-card-title .badge {
-      font-family: 'Noto Sans KR', sans-serif;
       font-size: 10px;
-      padding: 2px 8px;
-      border: 1px solid var(--border-color);
+      font-weight: 400;
+      padding: 1px 6px;
+      border: 1px solid var(--border-dark);
+      background: var(--bg-white);
       color: var(--text-muted);
+      border-radius: 2px;
     }
 
-    .tl-card-body { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
-    .tl-card-cost { display: inline-block; margin-top: 10px; font-size: 0.78rem; font-family: 'Nanum Myeongjo', serif; color: var(--accent-gold); border-bottom: 1px solid var(--accent-gold); padding-bottom: 2px; }
+    .tl-card-body { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
+    .tl-card-cost { display: inline-block; margin-top: 8px; font-size: 0.8rem; font-weight: 500; color: var(--text-main); border-bottom: 1px solid var(--text-main); padding-bottom: 1px; }
 
     /* ── ACCOMMODATION ── */
-    .accommodation-section { max-width: 800px; margin: 0 auto; padding: 100px 24px; border-bottom: 1px solid var(--border-color); }
-    .edit-banner { border: 1px solid #e67e22; background: rgba(230, 126, 34, 0.03); padding: 16px; font-size: 0.85rem; color: #f39c12; text-align: center; margin-bottom: 32px; }
-    .accom-card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 48px 32px; text-align: center; }
-    .accom-card h3 { font-family: 'Nanum Myeongjo', serif; font-size: 1.4rem; color: var(--text-primary); margin-bottom: 16px; }
-    .accom-card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.8; }
-    .accom-edit-hint { display: inline-block; margin-top: 24px; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 2px; color: var(--text-muted); border: 1px solid var(--border-color); padding: 6px 16px; }
+    .accommodation-section { max-width: 800px; margin: 0 auto; padding: 90px 24px; border-bottom: 1px solid var(--border-color); }
+    .edit-banner { border: 1px solid #ffe8cc; background: #fff9db; padding: 14px; font-size: 0.85rem; color: #d9480f; text-align: center; margin-bottom: 28px; font-weight: 500; }
+    .accom-card { background: var(--bg-light); border: 1px solid var(--border-dark); padding: 40px 32px; text-align: center; }
+    
+    /* 요청사항: '제1처소' 단어를 '숙소'로 변경 */
+    .accom-card h3 { font-size: 1.25rem; font-weight: 700; color: var(--text-main); margin-bottom: 12px; }
+    .accom-card p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.7; }
+    .accom-edit-hint { display: inline-block; margin-top: 20px; font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 1px; color: var(--text-muted); border: 1px solid var(--border-dark); background: var(--bg-white); padding: 4px 12px; }
 
     /* ── SUPPLIES ── */
-    .supplies-section { padding: 100px 24px; text-align: center; border-bottom: 1px solid var(--border-color); }
+    .supplies-section { padding: 100px 24px; text-align: center; border-bottom: 1px solid var(--border-color); background: var(--bg-white); }
     .supplies-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; max-width: 800px; margin: 40px auto 0; }
-    .supply-item { background: var(--bg-card); border: 1px solid var(--border-color); padding: 16px; font-size: 0.88rem; color: var(--text-primary); text-align: left; }
-    .supply-item.required { border-color: rgba(199, 42, 42, 0.4); background: rgba(199, 42, 42, 0.02); }
+    .supply-item { background: var(--bg-light); border: 1px solid var(--border-color); padding: 16px; font-size: 0.85rem; color: var(--text-main); text-align: left; font-weight: 400; }
+    .supply-item.required { border-color: #ffc9c9; background: #fff5f5; font-weight: 500; }
 
     /* ── FOOTER ── */
-    footer { text-align: center; padding: 48px 24px; font-size: 0.8rem; color: var(--text-muted); font-family: 'Nanum Myeongjo', serif; }
+    footer { text-align: center; padding: 48px 24px; font-size: 0.78rem; color: var(--text-muted); font-family: 'Inter', sans-serif; letter-spacing: 1px; background: var(--bg-white); }
 
-    /* ── MODAL ── */
-    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(4px); z-index: 1000; align-items: center; justify-content: center; padding: 24px; }
+    /* ── MODAL (라이트 버전 전용 정비) ── */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(2px); z-index: 1000; align-items: center; justify-content: center; padding: 24px; }
     .modal-overlay.open { display: flex; }
-    .modal { background: var(--bg-card); border: 1px solid var(--border-color); max-width: 550px; width: 100%; max-height: 80vh; overflow-y: auto; padding: 40px; position: relative; animation: modalIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
-    .modal-close { position: absolute; top: 20px; right: 24px; background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--text-muted); }
-    .modal-close:hover { color: var(--text-primary); }
-    .modal-day-label { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 3px; color: var(--accent-gold); margin-bottom: 12px; }
-    .modal-title { font-family: 'Nanum Myeongjo', serif; font-size: 1.6rem; font-weight: 700; color: var(--text-primary); margin-bottom: 8px; }
-    .modal-time { font-family: 'Cinzel', serif; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 24px; }
-    .modal-body { font-size: 0.92rem; color: var(--text-primary); line-height: 1.9; }
-    .modal-body .info-row { display: flex; gap: 16px; margin-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.03); padding-bottom: 8px; }
-    .modal-body .info-label { font-family: 'Nanum Myeongjo', serif; color: var(--accent-gold); min-width: 60px; }
+    .modal { background: var(--bg-white); border: 1px solid var(--border-dark); max-width: 520px; width: 100%; max-height: 80vh; overflow-y: auto; padding: 36px; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.1); animation: modalIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .modal-close { position: absolute; top: 18px; right: 20px; background: none; border: none; font-size: 1.1rem; cursor: pointer; color: var(--text-muted); }
+    .modal-close:hover { color: var(--text-main); }
+    .modal-day-label { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 2px; color: var(--text-muted); margin-bottom: 10px; }
+    .modal-title { font-size: 1.35rem; font-weight: 700; color: var(--text-main); margin-bottom: 6px; }
+    .modal-time { font-family: 'Inter', sans-serif; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px; }
+    .modal-body { font-size: 0.9rem; color: var(--text-main); line-height: 1.8; }
+    .modal-body .info-row { display: flex; gap: 14px; margin-bottom: 10px; border-bottom: 1px solid var(--border-color); padding-bottom: 6px; }
+    .modal-body .info-label { font-weight: 700; color: var(--text-main); min-width: 60px; }
 
     @keyframes fadeDown { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes modalIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes modalIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(15px); transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
     .reveal.visible { opacity: 1; transform: none; }
 
     @media (max-width: 520px) {
       .timeline::before { left: 20px; }
-      .timeline-item { flex-direction: column; gap: 12px; padding: 32px 0 20px; }
+      .timeline-item { flex-direction: column; gap: 10px; padding: 28px 0 16px; }
       .tl-time { text-align: left; min-width: auto; padding-left: 36px; }
       .tl-dot { margin-left: 17px; }
       .tl-card { padding-left: 36px; }
       .hero-cards { flex-direction: column; width: 100%; }
-      .day-card-btn:not(:last-child) { border-right: none; border-bottom: 1px solid var(--border-color); }
+      .day-card-btn:not(:last-child) { border-right: none; border-bottom: 1px solid var(--border-dark); }
     }
   </style>
 </head>
@@ -324,7 +339,6 @@
 <section class="hero">
   <div class="hero-badge">ARCHIVE // JEJU ISLAND</div>
   <h1 class="hero-title">제주 여정<span>함께 떠나는 1박 2일의 기록</span></h1>
-  <!-- 수정된 정확한 2026년 타임라인 표기 -->
   <p class="hero-date">2026 . 06 . 10 — 06 . 11</p>
 
   <div class="hero-notice">
@@ -364,7 +378,6 @@
 <section class="day-section" id="day1">
   <div class="day-header d1">
     <div class="day-num-big">01</div>
-    <!-- 6월 10일 수요일 세부 명시 -->
     <div class="day-sub">6월 10일 (수) : 동해안 줄기를 따라 서귀포로 향하는 길</div>
   </div>
 
@@ -455,6 +468,7 @@
       </div>
     </div>
 
+    <!-- 제1처소 -> 숙소 변경 사항 적용 부 -->
     <div class="timeline-item">
       <div class="tl-time">19:30~</div>
       <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
@@ -471,8 +485,9 @@
   <div class="edit-banner">
     ⚠️ 숙소 아카이브 데이터 미확정 (추후 상세 주소 배치 예정)
   </div>
+  <!-- 제1처소 -> 숙소로 타이틀 워딩 수정 완료 -->
   <div class="accom-card">
-    <h3>제 1처소 (Airbnb)</h3>
+    <h3>숙소 (Airbnb)</h3>
     <p>현재 상세 예약 내역 검토 단계입니다.<br />정확한 위치와 가이드는 수령 즉시 이곳에 박제됩니다.</p>
     <span class="accom-edit-hint">PENDING UPDATE</span>
   </div>
@@ -482,7 +497,6 @@
 <section class="day-section" id="day2">
   <div class="day-header d2">
     <div class="day-num-big">02</div>
-    <!-- 6월 11일 목요일 세부 명시 -->
     <div class="day-sub">6월 11일 (목) : 산간 고지를 넘어 공항으로 돌아가는 마침표</div>
   </div>
 
