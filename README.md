@@ -1,9 +1,8 @@
-<!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>제주도 1박 2일 아카이브 여행</title>
+  <title>제주도 1박 2일 여행</title>
   <!-- 고딕 스타일에 최적화된 Inter 및 Noto Sans KR 서체 로드 -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet" />
   <style>
