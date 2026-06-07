@@ -8,20 +8,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-white: #ffffff;
-      --bg-light: #f8f9fa;
-      --border-color: #e9ecef;
-      --border-dark: #dee2e6;
-      --text-main: #1e242b;
-      --text-muted: #6c757d;
-      --accent-point: #343a40;
+      --bg-main: #f6f5f0;        /* 가독성을 높여주는 소프트 아이보리 미색 배경 */
+      --bg-card: #ffffff;        /* 일정이 돋보이게 만드는 순백색 카드 배경 */
+      --border-color: #e2e0d7;   /* 정갈한 외곽선 차트용 내추럴 톤 */
+      --border-dark: #d0ce3;
+      --text-main: #1a1f24;      /* 가독성이 가장 뛰어난 딥 에보니 차콜 */
+      --text-muted: #62676c;     /* 보조 텍스트용 차분한 그레이 */
+      --accent-accent: #2b3035;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       font-family: 'Noto Sans KR', sans-serif;
-      background: var(--bg-white);
+      background: var(--bg-main);
       color: var(--text-main);
       overflow-x: hidden;
       letter-spacing: -0.02em;
@@ -40,15 +40,15 @@
       border-bottom: 1px solid var(--border-color);
     }
 
-    /* 미니멀한 그리드 모티프 선 (라이트 버전) */
+    /* 배경이 심심하지 않으면서 일정을 방해하지 않는 정밀한 모티프 미니멀 선 */
     .hero::before {
       content: '';
       position: absolute; inset: 0;
       background-image: linear-gradient(var(--border-color) 1px, transparent 1px),
                         linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
-      background-size: 100px 100px;
+      background-size: 80px 80px;
       background-position: center;
-      opacity: 0.6;
+      opacity: 0.4;
       pointer-events: none;
     }
 
@@ -93,23 +93,26 @@
     }
 
     .hero-notice {
-      border: 1px solid #ffe3e3;
+      border: 1px solid #ffc9c9;
       background: #fff5f5;
       color: #c92a2a;
       padding: 12px 24px;
       font-size: 0.85rem;
       margin-bottom: 56px;
       animation: fadeDown 1s ease 0.25s both;
+      border-radius: 4px;
     }
 
     .hero-cards {
       display: flex;
-      border: 1px solid var(--border-dark);
-      background: var(--bg-white);
-      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.04);
       animation: fadeDown 1s ease 0.3s both;
       position: relative;
       z-index: 10;
+      border-radius: 6px;
+      overflow: hidden;
     }
 
     .day-card-btn {
@@ -125,8 +128,8 @@
       min-width: 180px;
     }
 
-    .day-card-btn:not(:last-child) { border-right: 1px solid var(--border-dark); }
-    .day-card-btn:hover { background: var(--bg-light); }
+    .day-card-btn:not(:last-child) { border-right: 1px solid var(--border-color); }
+    .day-card-btn:hover { background: var(--bg-main); }
 
     .day-card-btn .day-num {
       font-family: 'Inter', sans-serif;
@@ -152,7 +155,6 @@
       max-width: 1000px;
       margin: 0 auto;
       text-align: center;
-      border-bottom: 1px solid var(--border-color);
     }
 
     .section-tag {
@@ -184,12 +186,15 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 1px;
-      background: var(--border-dark);
-      border: 1px solid var(--border-dark);
+      background: var(--border-color);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+      border-radius: 6px;
+      overflow: hidden;
     }
 
     .cost-pill {
-      background: var(--bg-white);
+      background: var(--bg-card);
       padding: 20px;
       font-size: 0.88rem;
       display: flex;
@@ -202,66 +207,81 @@
     .cost-pill .amt { font-weight: 700; color: var(--text-main); }
 
     /* ── DAY SECTION & TIMELINE ── */
-    .day-section { border-bottom: 1px solid var(--border-color); background: var(--bg-light); }
-    .day-header { padding: 90px 24px 50px; text-align: center; }
+    .day-section { padding-bottom: 20px; }
+    .day-header { padding: 100px 24px 40px; text-align: center; }
 
     .day-header .day-num-big {
       font-family: 'Inter', sans-serif;
-      font-size: clamp(2.8rem, 8vw, 4rem);
+      font-size: clamp(3rem, 9vw, 4.5rem);
       font-weight: 700;
       line-height: 1;
       letter-spacing: 2px;
       margin-bottom: 14px;
       color: transparent;
-      -webkit-text-stroke: 1px var(--border-dark);
+      -webkit-text-stroke: 1px var(--text-muted);
+      opacity: 0.5;
     }
 
     .day-header .day-sub {
       font-size: 1.05rem;
-      font-weight: 500;
+      font-weight: 700;
       color: var(--text-main);
     }
 
     .timeline {
-      max-width: 800px;
+      max-width: 850px;
       margin: 0 auto;
-      padding: 0 24px 90px;
+      padding: 0 24px 80px;
       position: relative;
     }
 
+    /* 메인 타임라인 수직선 */
     .timeline::before {
       content: '';
       position: absolute;
       left: 110px;
       top: 0; bottom: 0;
-      width: 1px;
-      background: var(--border-dark);
+      width: 2px;
+      background: var(--border-color);
     }
 
     .timeline-item {
       display: flex;
-      gap: 40px;
-      border-bottom: 1px solid var(--border-color);
-      padding: 22px 0;
+      gap: 30px;
+      margin-bottom: 16px;
     }
 
     .tl-time {
-      min-width: 70px;
+      min-width: 80px;
       text-align: right;
       font-family: 'Inter', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      padding-top: 4px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+      padding-top: 20px;
     }
 
-    .tl-dot-wrap { display: flex; align-items: flex-start; padding-top: 8px; position: relative; z-index: 1; }
-    .tl-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--border-dark); margin-left: -3px; transition: background 0.2s; }
-    .timeline-item:hover .tl-dot { background: var(--text-main); }
+    .tl-dot-wrap { display: flex; align-items: flex-start; padding-top: 24px; position: relative; z-index: 1; }
+    .tl-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--bg-main); border: 2px solid var(--text-muted); margin-left: -4px; transition: all 0.2s; }
+    .timeline-item:hover .tl-dot { background: var(--text-main); border-color: var(--text-main); transform: scale(1.2); }
 
-    .tl-card { flex: 1; background: transparent; cursor: pointer; }
+    /* 일정들이 완벽히 부각되도록 처리한 가독성 강화 카드 디자인 */
+    .tl-card { 
+      flex: 1; 
+      background: var(--bg-card); 
+      border: 1px solid var(--border-color);
+      padding: 20px 24px;
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      cursor: pointer; 
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .tl-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+      border-color: var(--text-muted);
+    }
 
-    /* 요청사항: 각 일정을 소개하는 장소 글씨 크기를 소폭 축소 (1.15rem -> 1.05rem) */
     .tl-card-title {
       font-size: 1.05rem;
       font-weight: 700;
@@ -274,47 +294,46 @@
 
     .tl-card-title .badge {
       font-size: 10px;
-      font-weight: 400;
-      padding: 1px 6px;
-      border: 1px solid var(--border-dark);
-      background: var(--bg-white);
+      font-weight: 500;
+      padding: 2px 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-main);
       color: var(--text-muted);
-      border-radius: 2px;
+      border-radius: 3px;
     }
 
     .tl-card-body { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
-    .tl-card-cost { display: inline-block; margin-top: 8px; font-size: 0.8rem; font-weight: 500; color: var(--text-main); border-bottom: 1px solid var(--text-main); padding-bottom: 1px; }
+    .tl-card-cost { display: inline-block; margin-top: 8px; font-size: 0.8rem; font-weight: 600; color: #d9480f; background: #fff9db; padding: 2px 6px; border-radius: 3px; }
 
     /* ── ACCOMMODATION ── */
-    .accommodation-section { max-width: 800px; margin: 0 auto; padding: 90px 24px; border-bottom: 1px solid var(--border-color); }
-    .edit-banner { border: 1px solid #ffe8cc; background: #fff9db; padding: 14px; font-size: 0.85rem; color: #d9480f; text-align: center; margin-bottom: 28px; font-weight: 500; }
-    .accom-card { background: var(--bg-light); border: 1px solid var(--border-dark); padding: 40px 32px; text-align: center; }
+    .accommodation-section { max-width: 850px; margin: 0 auto; padding: 40px 24px 90px; }
+    .edit-banner { border: 1px solid #ffe8cc; background: #fff9db; padding: 14px; font-size: 0.85rem; color: #d9480f; text-align: center; margin-bottom: 16px; font-weight: 500; border-radius: 6px; }
+    .accom-card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 40px 32px; text-align: center; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
     
-    /* 요청사항: '제1처소' 단어를 '숙소'로 변경 */
     .accom-card h3 { font-size: 1.25rem; font-weight: 700; color: var(--text-main); margin-bottom: 12px; }
     .accom-card p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.7; }
-    .accom-edit-hint { display: inline-block; margin-top: 20px; font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 1px; color: var(--text-muted); border: 1px solid var(--border-dark); background: var(--bg-white); padding: 4px 12px; }
+    .accom-edit-hint { display: inline-block; margin-top: 20px; font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 1px; color: var(--text-muted); border: 1px solid var(--border-color); background: var(--bg-main); padding: 4px 12px; border-radius: 3px; }
 
     /* ── SUPPLIES ── */
-    .supplies-section { padding: 100px 24px; text-align: center; border-bottom: 1px solid var(--border-color); background: var(--bg-white); }
-    .supplies-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; max-width: 800px; margin: 40px auto 0; }
-    .supply-item { background: var(--bg-light); border: 1px solid var(--border-color); padding: 16px; font-size: 0.85rem; color: var(--text-main); text-align: left; font-weight: 400; }
-    .supply-item.required { border-color: #ffc9c9; background: #fff5f5; font-weight: 500; }
+    .supplies-section { padding: 100px 24px; text-align: center; max-width: 850px; margin: 0 auto; }
+    .supplies-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 40px; }
+    .supply-item { background: var(--bg-card); border: 1px solid var(--border-color); padding: 16px; font-size: 0.85rem; color: var(--text-main); text-align: left; font-weight: 400; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.01); }
+    .supply-item.required { border-color: #ffc9c9; background: #fff5f5; font-weight: 600; }
 
     /* ── FOOTER ── */
-    footer { text-align: center; padding: 48px 24px; font-size: 0.78rem; color: var(--text-muted); font-family: 'Inter', sans-serif; letter-spacing: 1px; background: var(--bg-white); }
+    footer { text-align: center; padding: 60px 24px; font-size: 0.8rem; color: var(--text-muted); font-family: 'Inter', sans-serif; letter-spacing: 0.5px; border-top: 1px solid var(--border-color); margin-top: 40px; }
 
-    /* ── MODAL (라이트 버전 전용 정비) ── */
-    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(2px); z-index: 1000; align-items: center; justify-content: center; padding: 24px; }
+    /* ── MODAL ── */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(26, 31, 36, 0.5); backdrop-filter: blur(4px); z-index: 1000; align-items: center; justify-content: center; padding: 24px; }
     .modal-overlay.open { display: flex; }
-    .modal { background: var(--bg-white); border: 1px solid var(--border-dark); max-width: 520px; width: 100%; max-height: 80vh; overflow-y: auto; padding: 36px; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.1); animation: modalIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .modal { background: var(--bg-card); border: 1px solid var(--border-color); max-width: 520px; width: 100%; max-height: 80vh; overflow-y: auto; padding: 36px; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.15); border-radius: 8px; animation: modalIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
     .modal-close { position: absolute; top: 18px; right: 20px; background: none; border: none; font-size: 1.1rem; cursor: pointer; color: var(--text-muted); }
     .modal-close:hover { color: var(--text-main); }
     .modal-day-label { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 2px; color: var(--text-muted); margin-bottom: 10px; }
     .modal-title { font-size: 1.35rem; font-weight: 700; color: var(--text-main); margin-bottom: 6px; }
     .modal-time { font-family: 'Inter', sans-serif; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px; }
     .modal-body { font-size: 0.9rem; color: var(--text-main); line-height: 1.8; }
-    .modal-body .info-row { display: flex; gap: 14px; margin-bottom: 10px; border-bottom: 1px solid var(--border-color); padding-bottom: 6px; }
+    .modal-body .info-row { display: flex; gap: 14px; margin-bottom: 10px; border-bottom: 1px solid var(--bg-main); padding-bottom: 6px; }
     .modal-body .info-label { font-weight: 700; color: var(--text-main); min-width: 60px; }
 
     @keyframes fadeDown { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
@@ -324,12 +343,13 @@
 
     @media (max-width: 520px) {
       .timeline::before { left: 20px; }
-      .timeline-item { flex-direction: column; gap: 10px; padding: 28px 0 16px; }
-      .tl-time { text-align: left; min-width: auto; padding-left: 36px; }
-      .tl-dot { margin-left: 17px; }
-      .tl-card { padding-left: 36px; }
+      .timeline-item { flex-direction: column; gap: 10px; margin-bottom: 24px; }
+      .tl-time { text-align: left; min-width: auto; padding-left: 36px; padding-top: 0; }
+      .tl-dot-wrap { padding-top: 0; position: absolute; }
+      .tl-dot { margin-left: 15px; margin-top: 5px; }
+      .tl-card { padding-left: 20px; }
       .hero-cards { flex-direction: column; width: 100%; }
-      .day-card-btn:not(:last-child) { border-right: none; border-bottom: 1px solid var(--border-dark); }
+      .day-card-btn:not(:last-child) { border-right: none; border-bottom: 1px solid var(--border-color); }
     }
   </style>
 </head>
@@ -376,7 +396,7 @@
 
 <!-- ===== DAY 1 ===== -->
 <section class="day-section" id="day1">
-  <div class="day-header d1">
+  <div class="day-header">
     <div class="day-num-big">01</div>
     <div class="day-sub">6월 10일 (수) : 동해안 줄기를 따라 서귀포로 향하는 길</div>
   </div>
@@ -468,7 +488,6 @@
       </div>
     </div>
 
-    <!-- 제1처소 -> 숙소 변경 사항 적용 부 -->
     <div class="timeline-item">
       <div class="tl-time">19:30~</div>
       <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
@@ -485,7 +504,6 @@
   <div class="edit-banner">
     ⚠️ 숙소 아카이브 데이터 미확정 (추후 상세 주소 배치 예정)
   </div>
-  <!-- 제1처소 -> 숙소로 타이틀 워딩 수정 완료 -->
   <div class="accom-card">
     <h3>숙소 (Airbnb)</h3>
     <p>현재 상세 예약 내역 검토 단계입니다.<br />정확한 위치와 가이드는 수령 즉시 이곳에 박제됩니다.</p>
@@ -495,7 +513,7 @@
 
 <!-- ===== DAY 2 ===== -->
 <section class="day-section" id="day2">
-  <div class="day-header d2">
+  <div class="day-header">
     <div class="day-num-big">02</div>
     <div class="day-sub">6월 11일 (목) : 산간 고지를 넘어 공항으로 돌아가는 마침표</div>
   </div>
@@ -595,9 +613,9 @@
   </div>
 </section>
 
-<!-- ===== FOOTER ===== -->
+<!-- ===== FOOTER (요청하신 카피라이트로 교체 완료) ===== -->
 <footer>
-  <p>© 2026 JEJU TRAVEL ARCHIVE. ALL RIGHTS RESERVED.</p>
+  <p>© 2026 바울교회 제주여행. ALL RIGHTS RESERVED.</p>
 </footer>
 
 <!-- ===== MODAL ===== -->
