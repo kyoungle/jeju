@@ -1,33 +1,35 @@
-<!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>제주도 1박 2일 아카이브 여행</title>
-  <!-- 고딕 스타일에 최적화된 Inter 및 Noto Sans KR 서체 로드 -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <title>제주도 1박 2일 여행 아카이브</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-white: #ffffff;
-      --bg-light: #f8f9fa;
-      --border-color: #e9ecef;
-      --border-dark: #dee2e6;
-      --text-main: #1e242b;
-      --text-muted: #6c757d;
-      --accent-point: #343a40;
+      --bg-main: #f7f6f0;        /* 전체 배경: 아늑하고 깔끔한 크림 미색 */
+      --text-main: #111111;      /* 본문: 가독성 최강의 내추럴 블랙 */
+      --text-muted: #555555;     /* 보조 문구: 또렷한 다크 그레이 */
+      --border-strong: #222222;   /* 입체감을 살리기 위한 선명한 구분선 테두리 */
+      
+      /* 확실하게 구별되는 고대비 파스텔 팔레트 */
+      --btn-day1: #ffb3ba;       /* 첫째날 버튼: 화사한 파스텔 핑크 */
+      --btn-day2: #baffc9;       /* 둘째날 버튼: 싱그러운 파스텔 민트 */
+      --card-day1: #e8f4f8;      /* 1일차 일정: 청량한 파스텔 스카이 블루 */
+      --card-day2: #f3eff9;      /* 2일차 일정: 아늑한 파스텔 라벤더 퍼플 */
+      --card-accom: #fff2cc;     /* 숙소 카드: 시선을 사로잡는 파스텔 옐로우 */
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       font-family: 'Noto Sans KR', sans-serif;
-      background: var(--bg-white);
+      background: var(--bg-main);
       color: var(--text-main);
       overflow-x: hidden;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
     }
 
-    /* ── HERO ── */
+    /* ── HERO SECTION ── */
     .hero {
       position: relative;
       min-height: 100vh;
@@ -36,300 +38,290 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 60px 24px;
-      border-bottom: 1px solid var(--border-color);
+      padding: 40px 20px;
     }
 
-    /* 미니멀한 그리드 모티프 선 (라이트 버전) */
-    .hero::before {
-      content: '';
-      position: absolute; inset: 0;
-      background-image: linear-gradient(var(--border-color) 1px, transparent 1px),
-                        linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
-      background-size: 100px 100px;
-      background-position: center;
-      opacity: 0.6;
-      pointer-events: none;
-    }
-
+    /* 요청사항 반영: 문구 변경 및 시각적 볼륨감 증폭 */
     .hero-badge {
       display: inline-block;
-      font-family: 'Inter', sans-serif;
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 4px;
-      color: var(--text-muted);
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      color: #1a365d;
       margin-bottom: 24px;
-      animation: fadeDown 0.8s ease both;
+      background: #ebf8ff;
+      padding: 8px 20px;
+      border-radius: 30px;
+      border: 2px solid #2b6cb0;
+      box-shadow: 2px 2px 0px #2b6cb0;
     }
 
     .hero-title {
-      font-size: clamp(2.2rem, 6vw, 3.8rem);
-      font-weight: 700;
-      line-height: 1.3;
+      font-size: clamp(2.4rem, 7vw, 4.2rem);
+      font-weight: 900;
+      line-height: 1.2;
       color: var(--text-main);
-      margin-bottom: 24px;
-      animation: fadeDown 0.9s ease 0.1s both;
+      margin-bottom: 20px;
     }
 
     .hero-title span { 
-      font-size: 0.38em; 
+      font-size: 0.35em; 
       display: block; 
-      font-family: 'Noto Sans KR', sans-serif; 
-      letter-spacing: 2px; 
       color: var(--text-muted);
       margin-top: 14px;
-      font-weight: 400;
+      font-weight: 500;
+      letter-spacing: 1px;
     }
 
     .hero-date {
       font-family: 'Inter', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 500;
+      font-size: 1.1rem;
+      font-weight: 700;
       color: var(--text-main);
-      letter-spacing: 2px;
       margin-bottom: 40px;
-      animation: fadeDown 1s ease 0.2s both;
     }
 
     .hero-notice {
-      border: 1px solid #ffe3e3;
+      border: 2px solid #e53e3e;
       background: #fff5f5;
-      color: #c92a2a;
-      padding: 12px 24px;
-      font-size: 0.85rem;
-      margin-bottom: 56px;
-      animation: fadeDown 1s ease 0.25s both;
+      color: #c53030;
+      padding: 12px 20px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 48px;
+      border-radius: 8px;
+      box-shadow: 3px 3px 0px #c53030;
     }
 
+    /* 요청사항 반영: 첫째 날, 둘째 날 버튼이 훨씬 더 도드라지도록 디자인 전면 수정 */
     .hero-cards {
       display: flex;
-      border: 1px solid var(--border-dark);
-      background: var(--bg-white);
-      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
-      animation: fadeDown 1s ease 0.3s both;
+      gap: 20px;
       position: relative;
       z-index: 10;
+      width: 100%;
+      max-width: 500px;
+      justify-content: center;
     }
 
     .day-card-btn {
+      flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 24px 40px;
-      background: transparent;
-      border: none;
+      padding: 24px 20px;
+      border: 3px solid var(--border-strong);
       cursor: pointer;
-      transition: background 0.2s;
+      transition: all 0.15s ease-out;
       text-decoration: none;
-      min-width: 180px;
+      border-radius: 16px;
     }
 
-    .day-card-btn:not(:last-child) { border-right: 1px solid var(--border-dark); }
-    .day-card-btn:hover { background: var(--bg-light); }
+    /* 첫째 날 버튼 개별 색상 및 강한 3D 그림자 */
+    .btn-first {
+      background: var(--btn-day1);
+      box-shadow: 5px 5px 0px var(--border-strong);
+    }
+    .btn-first:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 3px 3px 0px var(--border-strong);
+    }
+
+    /* 둘째 날 버튼 개별 색상 및 강한 3D 그림자 */
+    .btn-second {
+      background: var(--btn-day2);
+      box-shadow: 5px 5px 0px var(--border-strong);
+    }
+    .btn-second:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 3px 3px 0px var(--border-strong);
+    }
 
     .day-card-btn .day-num {
       font-family: 'Inter', sans-serif;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 2px;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-
-    .day-card-btn .day-label {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: rgba(0,0,0,0.6);
       margin-bottom: 6px;
     }
 
-    .day-card-btn .day-desc { font-size: 0.78rem; color: var(--text-muted); }
-
-    /* ── OVERVIEW ── */
-    .overview {
-      padding: 100px 24px;
-      max-width: 1000px;
-      margin: 0 auto;
-      text-align: center;
-      border-bottom: 1px solid var(--border-color);
+    .day-card-btn .day-label {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #000000;
+      margin-bottom: 4px;
     }
 
-    .section-tag {
-      display: inline-block;
-      font-family: 'Inter', sans-serif;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 3px;
-      color: var(--text-muted);
-      margin-bottom: 20px;
+    .day-card-btn .day-desc { 
+      font-size: 0.85rem; 
+      color: #000000; 
+      font-weight: 700; 
     }
 
-    .section-title {
-      font-size: clamp(1.6rem, 4vw, 2.2rem);
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 20px;
-    }
-
-    .section-desc {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      line-height: 1.8;
-      max-width: 600px;
-      margin: 0 auto 48px;
-    }
-
-    .cost-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1px;
-      background: var(--border-dark);
-      border: 1px solid var(--border-dark);
-    }
-
-    .cost-pill {
-      background: var(--bg-white);
-      padding: 20px;
-      font-size: 0.88rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .cost-pill .title { color: var(--text-muted); font-size: 0.78rem; }
-    .cost-pill .amt { font-weight: 700; color: var(--text-main); }
-
-    /* ── DAY SECTION & TIMELINE ── */
-    .day-section { border-bottom: 1px solid var(--border-color); background: var(--bg-light); }
-    .day-header { padding: 90px 24px 50px; text-align: center; }
+    /* ── TIMELINE CONTAINER ── */
+    .day-section { padding-bottom: 20px; }
+    .day-header { padding: 90px 24px 30px; text-align: center; }
 
     .day-header .day-num-big {
       font-family: 'Inter', sans-serif;
-      font-size: clamp(2.8rem, 8vw, 4rem);
-      font-weight: 700;
+      font-size: clamp(3.5rem, 10vw, 5rem);
+      font-weight: 900;
       line-height: 1;
-      letter-spacing: 2px;
-      margin-bottom: 14px;
-      color: transparent;
-      -webkit-text-stroke: 1px var(--border-dark);
+      color: var(--border-strong);
+      opacity: 0.15;
+      margin-bottom: 8px;
     }
 
     .day-header .day-sub {
-      font-size: 1.05rem;
-      font-weight: 500;
+      font-size: 1.15rem;
+      font-weight: 900;
       color: var(--text-main);
     }
 
     .timeline {
       max-width: 800px;
       margin: 0 auto;
-      padding: 0 24px 90px;
+      padding: 0 24px 40px;
       position: relative;
     }
 
     .timeline::before {
       content: '';
       position: absolute;
-      left: 110px;
+      left: 114px;
       top: 0; bottom: 0;
-      width: 1px;
-      background: var(--border-dark);
+      width: 3px;
+      background: var(--border-strong);
     }
 
     .timeline-item {
       display: flex;
-      gap: 40px;
-      border-bottom: 1px solid var(--border-color);
-      padding: 22px 0;
+      gap: 24px;
+      margin-bottom: 24px;
     }
 
     .tl-time {
-      min-width: 70px;
+      min-width: 90px;
       text-align: right;
       font-family: 'Inter', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      padding-top: 4px;
-    }
-
-    .tl-dot-wrap { display: flex; align-items: flex-start; padding-top: 8px; position: relative; z-index: 1; }
-    .tl-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--border-dark); margin-left: -3px; transition: background 0.2s; }
-    .timeline-item:hover .tl-dot { background: var(--text-main); }
-
-    .tl-card { flex: 1; background: transparent; cursor: pointer; }
-
-    /* 요청사항: 각 일정을 소개하는 장소 글씨 크기를 소폭 축소 (1.15rem -> 1.05rem) */
-    .tl-card-title {
-      font-size: 1.05rem;
+      font-size: 0.95rem;
       font-weight: 700;
       color: var(--text-main);
+      padding-top: 18px;
+      line-height: 1.4;
+    }
+
+    .tl-dot-wrap { display: flex; align-items: flex-start; padding-top: 22px; position: relative; z-index: 1; }
+    .tl-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--bg-main); border: 3px solid var(--border-strong); margin-left: -6px; }
+
+    /* 요청사항 반영: 밋밋한 화이트 탈피, 멀리서도 뚜렷한 파스텔 입체 카드 디자인 */
+    .tl-card { 
+      flex: 1; 
+      border: 2px solid var(--border-strong);
+      padding: 20px 24px;
+      border-radius: 14px;
+      cursor: pointer; 
+      transition: all 0.15s ease-out;
+      box-shadow: 4px 4px 0px var(--border-strong);
+    }
+    .tl-card:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px var(--border-strong);
+    }
+
+    /* 1일차 카드: 화사한 파스텔 스카이 블루 */
+    #day1 .tl-card { background: var(--card-day1); }
+    /* 2일차 카드: 은은하고 예쁜 파스텔 라벤더 퍼플 */
+    #day2 .tl-card { background: var(--card-day2); }
+
+    .tl-card-title {
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: #000000;
       margin-bottom: 6px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
     }
 
     .tl-card-title .badge {
-      font-size: 10px;
-      font-weight: 400;
-      padding: 1px 6px;
-      border: 1px solid var(--border-dark);
-      background: var(--bg-white);
-      color: var(--text-muted);
-      border-radius: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border: 2px solid var(--border-strong);
+      background: #ffffff;
+      color: #000000;
+      border-radius: 6px;
     }
 
-    .tl-card-body { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
-    .tl-card-cost { display: inline-block; margin-top: 8px; font-size: 0.8rem; font-weight: 500; color: var(--text-main); border-bottom: 1px solid var(--text-main); padding-bottom: 1px; }
-
-    /* ── ACCOMMODATION ── */
-    .accommodation-section { max-width: 800px; margin: 0 auto; padding: 90px 24px; border-bottom: 1px solid var(--border-color); }
-    .edit-banner { border: 1px solid #ffe8cc; background: #fff9db; padding: 14px; font-size: 0.85rem; color: #d9480f; text-align: center; margin-bottom: 28px; font-weight: 500; }
-    .accom-card { background: var(--bg-light); border: 1px solid var(--border-dark); padding: 40px 32px; text-align: center; }
+    .tl-card-body { font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; font-weight: 500; }
     
-    /* 요청사항: '제1처소' 단어를 '숙소'로 변경 */
-    .accom-card h3 { font-size: 1.25rem; font-weight: 700; color: var(--text-main); margin-bottom: 12px; }
-    .accom-card p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.7; }
-    .accom-edit-hint { display: inline-block; margin-top: 20px; font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 1px; color: var(--text-muted); border: 1px solid var(--border-dark); background: var(--bg-white); padding: 4px 12px; }
+    /* 각 일정 내 관람비용 강조 표기 (요상항에 맞춰 요약 정보창은 제외하되 내부는 선명하게 유지) */
+    .tl-card-cost { 
+      display: inline-block; 
+      margin-top: 10px; 
+      font-size: 0.85rem; 
+      font-weight: 700; 
+      color: #d9480f; 
+      background: #fff9db; 
+      padding: 3px 8px; 
+      border-radius: 6px; 
+      border: 1.5px solid #ffa94d; 
+    }
+
+    /* ── ACCOMMODATION (요청사항 반영: 숙소 버튼의 색상과 디자인 초강조) ── */
+    .accommodation-section { max-width: 800px; margin: 0 auto; padding: 30px 24px 60px; }
+    
+    .accom-card { 
+      background: var(--card-accom); 
+      border: 3px dashed #f59f00; 
+      padding: 40px 30px; 
+      text-align: center; 
+      border-radius: 20px; 
+      box-shadow: 6px 6px 0px var(--border-strong);
+      transition: all 0.15s ease-out;
+    }
+    .accom-card:hover { 
+      transform: translate(2px, 2px);
+      box-shadow: 4px 4px 0px var(--border-strong);
+    }
+    
+    .accom-card h3 { font-size: 1.5rem; font-weight: 900; color: #d9480f; margin-bottom: 10px; }
+    .accom-card p { color: #5c3e35; font-size: 0.95rem; line-height: 1.6; font-weight: 700; }
+    .accom-badge { display: inline-block; margin-top: 16px; font-size: 11px; font-weight: 900; color: #ffffff; background: #f59f00; border: 2px solid var(--border-strong); padding: 4px 12px; border-radius: 6px; box-shadow: 2px 2px 0px var(--border-strong); }
 
     /* ── SUPPLIES ── */
-    .supplies-section { padding: 100px 24px; text-align: center; border-bottom: 1px solid var(--border-color); background: var(--bg-white); }
-    .supplies-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; max-width: 800px; margin: 40px auto 0; }
-    .supply-item { background: var(--bg-light); border: 1px solid var(--border-color); padding: 16px; font-size: 0.85rem; color: var(--text-main); text-align: left; font-weight: 400; }
-    .supply-item.required { border-color: #ffc9c9; background: #fff5f5; font-weight: 500; }
+    .supplies-section { padding: 60px 24px; text-align: center; max-width: 800px; margin: 0 auto; }
+    .section-title { font-size: 1.6rem; font-weight: 900; color: var(--text-main); margin-bottom: 30px; }
+    .supplies-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+    .supply-item { background: #ffffff; border: 2px solid var(--border-strong); padding: 16px; font-size: 0.9rem; color: var(--text-main); text-align: center; font-weight: 700; border-radius: 10px; box-shadow: 3px 3px 0px var(--border-strong); }
+    .supply-item.required { background: #ffc9c9; }
 
     /* ── FOOTER ── */
-    footer { text-align: center; padding: 48px 24px; font-size: 0.78rem; color: var(--text-muted); font-family: 'Inter', sans-serif; letter-spacing: 1px; background: var(--bg-white); }
+    footer { text-align: center; padding: 50px 24px; font-size: 0.85rem; color: var(--text-muted); font-weight: 700; border-top: 2px solid var(--border-strong); margin-top: 60px; }
 
-    /* ── MODAL (라이트 버전 전용 정비) ── */
-    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(2px); z-index: 1000; align-items: center; justify-content: center; padding: 24px; }
+    /* ── MODAL SYSTEM ── */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(4px); z-index: 1000; align-items: center; justify-content: center; padding: 20px; }
     .modal-overlay.open { display: flex; }
-    .modal { background: var(--bg-white); border: 1px solid var(--border-dark); max-width: 520px; width: 100%; max-height: 80vh; overflow-y: auto; padding: 36px; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.1); animation: modalIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
-    .modal-close { position: absolute; top: 18px; right: 20px; background: none; border: none; font-size: 1.1rem; cursor: pointer; color: var(--text-muted); }
-    .modal-close:hover { color: var(--text-main); }
-    .modal-day-label { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 2px; color: var(--text-muted); margin-bottom: 10px; }
-    .modal-title { font-size: 1.35rem; font-weight: 700; color: var(--text-main); margin-bottom: 6px; }
-    .modal-time { font-family: 'Inter', sans-serif; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px; }
-    .modal-body { font-size: 0.9rem; color: var(--text-main); line-height: 1.8; }
-    .modal-body .info-row { display: flex; gap: 14px; margin-bottom: 10px; border-bottom: 1px solid var(--border-color); padding-bottom: 6px; }
-    .modal-body .info-label { font-weight: 700; color: var(--text-main); min-width: 60px; }
-
-    @keyframes fadeDown { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes modalIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
-    .reveal { opacity: 0; transform: translateY(15px); transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
-    .reveal.visible { opacity: 1; transform: none; }
+    .modal { background: #ffffff; border: 3px solid var(--border-strong); max-width: 500px; width: 100%; padding: 30px; position: relative; box-shadow: 6px 6px 0px var(--border-strong); border-radius: 16px; }
+    .modal-close { position: absolute; top: 16px; right: 16px; background: none; border: none; font-size: 1.3rem; cursor: pointer; font-weight: 900; }
+    .modal-day-label { font-size: 11px; font-weight: 900; color: var(--text-muted); margin-bottom: 8px; }
+    .modal-title { font-size: 1.4rem; font-weight: 900; margin-bottom: 4px; }
+    .modal-time { font-family: 'Inter', sans-serif; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px; font-weight: 700; }
+    .modal-body { font-size: 0.95rem; line-height: 1.7; }
+    .modal-body .info-row { display: flex; gap: 12px; margin-bottom: 8px; border-bottom: 1px solid #eeeeee; padding-bottom: 6px; }
+    .modal-body .info-label { font-weight: 900; min-width: 65px; color: #000000; }
 
     @media (max-width: 520px) {
       .timeline::before { left: 20px; }
-      .timeline-item { flex-direction: column; gap: 10px; padding: 28px 0 16px; }
-      .tl-time { text-align: left; min-width: auto; padding-left: 36px; }
-      .tl-dot { margin-left: 17px; }
-      .tl-card { padding-left: 36px; }
-      .hero-cards { flex-direction: column; width: 100%; }
-      .day-card-btn:not(:last-child) { border-right: none; border-bottom: 1px solid var(--border-dark); }
+      .timeline-item { flex-direction: column; gap: 8px; margin-bottom: 28px; }
+      .tl-time { text-align: left; min-width: auto; padding-left: 36px; padding-top: 0; }
+      .tl-dot-wrap { padding-top: 3px; position: absolute; }
+      .tl-dot { margin-left: 15px; }
+      .tl-card { padding: 16px 20px; }
+      .hero-cards { flex-direction: column; width: 100%; gap: 16px; }
     }
   </style>
 </head>
@@ -337,21 +329,22 @@
 
 <!-- ===== HERO ===== -->
 <section class="hero">
-  <div class="hero-badge">ARCHIVE // JEJU ISLAND</div>
+  <div class="hero-badge">예수님과 함께 하는 행복</div>
   <h1 class="hero-title">제주 여정<span>함께 떠나는 1박 2일의 기록</span></h1>
   <p class="hero-date">2026 . 06 . 10 — 06 . 11</p>
 
   <div class="hero-notice">
-    ⚠️ 국외 및 도서지역 이동을 위한 <strong>신분증</strong>을 반드시 지참해 주십시오.
+    ⚠️ 국외 및 도서지역 이동을 위한 신분증을 반드시 지참해 주십시오.
   </div>
 
+  <!-- 요청사항 반영: 첫째 날/둘째 날 버튼 색상&디자인을 눈에 확 띄도록 3D 파스텔 입체 스타일로 교체 -->
   <div class="hero-cards">
-    <a href="#day1" class="day-card-btn">
+    <a href="#day1" class="day-card-btn btn-first">
       <span class="day-num">TRACK 01</span>
       <span class="day-label">첫째 날</span>
       <span class="day-desc">6월 10일 (수)</span>
     </a>
-    <a href="#day2" class="day-card-btn">
+    <a href="#day2" class="day-card-btn btn-second">
       <span class="day-num">TRACK 02</span>
       <span class="day-label">둘째 날</span>
       <span class="day-desc">6월 11일 (목)</span>
@@ -359,29 +352,14 @@
   </div>
 </section>
 
-<!-- ===== OVERVIEW ===== -->
-<section class="overview reveal">
-  <span class="section-tag">EXPENDITURE</span>
-  <h2 class="section-title">예상 입장비용 기록</h2>
-  <p class="section-desc">본 항목은 현지 사정에 따라 변동될 수 있으며 개인지출 항목은 제외되어 있습니다.</p>
-
-  <div class="cost-grid">
-    <div class="cost-pill"><span class="title">김녕미로공원</span><span class="amt">9,900원</span></div>
-    <div class="cost-pill"><span class="title">제주 레일바이크</span><span class="amt">70,000원</span></div>
-    <div class="cost-pill"><span class="title">산굼부리 분화구</span><span class="amt">7,000원</span></div>
-    <div class="cost-pill"><span class="title">카멜리아힐 수목원</span><span class="amt">10,000원</span></div>
-    <div class="cost-pill"><span class="title">산양큰엉곶 원시림</span><span class="amt">8,000원</span></div>
-  </div>
-</section>
-
-<!-- ===== DAY 1 ===== -->
+<!-- ===== DAY 1 (요청사항 반영: 파스텔 스카이 블루 카드 일괄 적용) ===== -->
 <section class="day-section" id="day1">
-  <div class="day-header d1">
-    <div class="day-num-big">01</div>
+  <div class="day-header">
+    <div class="day-num-big">DAY 01</div>
     <div class="day-sub">6월 10일 (수) : 동해안 줄기를 따라 서귀포로 향하는 길</div>
   </div>
 
-  <div class="timeline reveal">
+  <div class="timeline">
     <div class="timeline-item">
       <div class="tl-time">06:45<br/>08:05</div>
       <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
@@ -468,7 +446,6 @@
       </div>
     </div>
 
-    <!-- 제1처소 -> 숙소 변경 사항 적용 부 -->
     <div class="timeline-item">
       <div class="tl-time">19:30~</div>
       <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
@@ -480,27 +457,23 @@
   </div>
 </section>
 
-<!-- ===== ACCOMMODATION ===== -->
-<div class="accommodation-section reveal">
-  <div class="edit-banner">
-    ⚠️ 숙소 아카이브 데이터 미확정 (추후 상세 주소 배치 예정)
-  </div>
-  <!-- 제1처소 -> 숙소로 타이틀 워딩 수정 완료 -->
+<!-- ===== ACCOMMODATION (요청사항 반영: 대기중인 숙소 섹션이 무조건 잘 보이도록 파스텔 옐로우 고대비 처리) ===== -->
+<div class="accommodation-section">
   <div class="accom-card">
-    <h3>숙소 (Airbnb)</h3>
-    <p>현재 상세 예약 내역 검토 단계입니다.<br />정확한 위치와 가이드는 수령 즉시 이곳에 박제됩니다.</p>
-    <span class="accom-edit-hint">PENDING UPDATE</span>
+    <h3>🏡 예정 숙소 (Airbnb)</h3>
+    <p>현재 상세 예약을 최종 조율 및 검토 중인 단계입니다.<br />확정 데이터가 전달되는 즉시 이곳에 정보가 실시간 박제됩니다.</p>
+    <span class="accom-badge">확인 대기 중 (PENDING)</span>
   </div>
 </div>
 
-<!-- ===== DAY 2 ===== -->
+<!-- ===== DAY 2 (요청사항 반영: 파스텔 라벤더 퍼플 카드 일괄 적용) ===== -->
 <section class="day-section" id="day2">
-  <div class="day-header d2">
-    <div class="day-num-big">02</div>
+  <div class="day-header">
+    <div class="day-num-big">DAY 02</div>
     <div class="day-sub">6월 11일 (목) : 산간 고지를 넘어 공항으로 돌아가는 마침표</div>
   </div>
 
-  <div class="timeline reveal">
+  <div class="timeline">
     <div class="timeline-item">
       <div class="tl-time">09:00<br/>10:30</div>
       <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
@@ -578,59 +551,56 @@
 </section>
 
 <!-- ===== SUPPLIES ===== -->
-<section class="supplies-section reveal">
-  <span class="section-tag">CHECKLIST</span>
-  <h2 class="section-title">소지품 점검 목록</h2>
+<section class="supplies-section">
+  <h2 class="section-title">🎒 필수 소지품 점검 목록</h2>
   <div class="supplies-grid">
-    <div class="supply-item required">🪪 본인 신분증 (필수)</div>
-    <div class="supply-item">💊 비상 상비약</div>
+    <div class="supply-item required">🪪 본인 신분증 (필수!)</div>
+    <div class="supply-item">💊 개인 상비약</div>
     <div class="supply-item">☀️ 자외선 차단제</div>
-    <div class="supply-item">🧴 위생/세면도구</div>
-    <div class="supply-item">👟 산책용 운동화</div>
-    <div class="supply-item">🧥 야간 방한용 겉옷</div>
-    <div class="supply-item">📱 충전기 및 배터리</div>
-    <div class="supply-item">💳 신용카드/현금</div>
-    <div class="supply-item">📸 기록용 카메라</div>
+    <div class="supply-item">🧴 세면도구 세트</div>
+    <div class="supply-item">👟 편안한 운동화</div>
+    <div class="supply-item">🧥 얇은 겉옷</div>
+    <div class="supply-item">📱 충전 케이블</div>
     <div class="supply-item">🌂 휴대용 우산</div>
   </div>
 </section>
 
 <!-- ===== FOOTER ===== -->
 <footer>
-  <p>© 2026 JEJU TRAVEL ARCHIVE. ALL RIGHTS RESERVED.</p>
+  <p>© 2026 바울교회 제주 여정 아카이브.</p>
 </footer>
 
-<!-- ===== MODAL ===== -->
+<!-- ===== MODAL OVERLAY ===== -->
 <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
   <div class="modal" id="modal-box">
     <button class="modal-close" onclick="closeModalDirect()">✕</button>
     <div class="modal-day-label" id="modal-day">TRACK 01</div>
-    <h2 class="modal-title" id="modal-title">상세 기록</h2>
+    <h2 class="modal-title" id="modal-title">상세 정보</h2>
     <div class="modal-time" id="modal-time">00:00</div>
-    <div class="modal-body" id="modal-body">내용 로딩 실패</div>
+    <div class="modal-body" id="modal-body">데이터를 불러오는 중입니다.</div>
   </div>
 </div>
 
 <script>
   const DATA = {
-    flight:   { day:'TRACK 01', title:'✈ 김포공항 발 제주행 항공기', time:'06:45 – 08:05', body:`<div class="info-row"><span class="info-label">출발지</span> 김포국제공항 06:45</div><div class="info-row"><span class="info-label">도착지</span> 제주국제공항 08:05</div><div class="info-row"><span class="info-label">유의사항</span> 항공기 보안 검사를 위해 바이오 등록 혹은 신분증 상시 지참 요망.</div>` },
-    rentcar:  { day:'TRACK 01', title:'🚗 제주한라렌트카 차량 인수', time:'08:30 – 09:00', body:`<div class="info-row"><span class="info-label">소재지</span> 제주시 다호길 126</div><div class="info-row"><span class="info-label">연락처</span> 064-711-9393</div><div class="info-row"><span class="info-label">셔틀탑승</span> 제주공항 셔틀구역 5구역 11번 플랫폼 배치 (20분 상시 순환)</div>` },
-    woljeong: { day:'TRACK 01', title:'🏖 월정리 해변', time:'09:00 – 09:50', body:`<div class="info-row"><span class="info-label">지역</span> 제주 구좌읍 월정리</div><div class="info-row"><span class="info-label">개요</span> 달이 머무는 바다라는 뜻의 맑은 해안 도로변 산책 코스</div>` },
-    maze:     { day:'TRACK 01', title:'🌀 김녕미로공원 도보 탐방', time:'10:00 – 10:50', body:`<div class="info-row"><span class="info-label">비용</span> 일반 9,900원</div><div class="info-row"><span class="info-label">해설</span> 랠프 더스틴 교수가 평생을 바쳐 가꾼 국내 최초의 미로 정원 생태 공원</div>` },
-    lunch1:   { day:'TRACK 01', title:'🍽 달이뜨는식탁 오찬', time:'11:00 – 12:00', body:`<div class="info-row"><span class="info-label">비용</span> 인당 평균 17,000원 선 내외 지출 발생</div><div class="info-row"><span class="info-label">메뉴</span> 파스타, 돈가스 등 서양식 베이스의 깔끔한 식단 구성</div>` },
-    seongsan: { day:'TRACK 01', title:'🌋 성산일출봉 지질 트래킹', time:'12:30 – 13:30', body:`<div class="info-row"><span class="info-label">경로</span> 좌측 무료 탐방로 개방 구역</div><div class="info-row"><span class="info-label">가치</span> 유네스코 세계자연유산 등재, 바다 위 솟아오른 거대한 화산 응회구 관람</div>` },
-    railbike: { day:'TRACK 01', title:'🚴 제주 레일바이크 철길 체험', time:'14:00 – 15:00', body:`<div class="info-row"><span class="info-label">비용</span> 팀당 70,000원 (사전 증빙 완료)</div><div class="info-row"><span class="info-label">구간</span> 구좌읍 상도리 일대 공동목장 지대 아우르는 순환 선로 35분 진행</div>` },
-    sangum:   { day:'TRACK 01', title:'🌿 산굼부리 분화구 평원', time:'15:30 – 16:30', body:`<div class="info-row"><span class="info-label">비용</span> 대인 7,000원</div><div class="info-row"><span class="info-label">특이</span> 마르(Maar)형 평지 분화구로 천연기념물로 지정된 희귀 식물군 서식지 탐방</div>` },
-    olle:     { day:'TRACK 01', title:'🏮 서귀포 매일올레시장 야간 탐방', time:'17:30 – 19:00', body:`<div class="info-row"><span class="info-label">형태</span> 야시장 먹거리 타운 자유 도보 이동</div><div class="info-row"><span class="info-label">권장</span> 모닥치기, 오메기떡, 흑돼지 말이 등 개별 선호에 맞춰 자유 석식 진행</div>` },
-    accom:    { day:'TRACK 01', title:'🏡 숙소 여장 해제 및 정비', time:'19:30~', body:`<div class="info-row"><span class="info-label">구분</span> 민간 공유 처소 (Airbnb 예정)</div><div class="info-row"><span class="info-label">알림</span> 공식 호스트 피드백 수령 후 정확한 위도 및 진입 가이드 반영 예정</div>` },
-    '1100':   { day:'TRACK 02', title:'🏔 한라산 1100고지 고산 습지', time:'09:00 – 10:30', body:`<div class="info-row"><span class="info-label">비용</span> 무료 개방</div><div class="info-row"><span class="info-label">해설</span> 한라산 중턱 해발 1100m 국도변 습지 생태계를 안전 데크를 따라 순환 도보 이동</div>` },
-    lunch2:   { day:'TRACK 02', title:'🥗 도시정원 서귀포 오찬', time:'11:00 – 12:00', body:`<div class="info-row"><span class="info-label">특징</span> 가든형 레이아웃의 감성 식문화 공간</div><div class="info-row"><span class="info-label">비고</span> 세부 오더 내역은 당일 멤버 의견 수렴 예정</div>` },
-    camellia: { day:'TRACK 02', title:'🌸 카멜리아힐 동백 수목원', time:'12:00 – 13:30', body:`<div class="info-row"><span class="info-label">비용</span> 인당 10,000원 (온라인 선처리 대상)</div><div class="info-row"><span class="info-label">규모</span> 수십 년 수령의 전 세계 품종 동백나무가 가득한 남부 최대 정원 단지</div>` },
-    dragon:   { day:'TRACK 02', title:'🌊 용머리 해안 사구 절벽', time:'14:00 – 15:00', body:`<div class="info-row"><span class="info-label">관람</span> 해안가 암벽 지대 진입</div><div class="info-row"><span class="info-label">주의</span> 기상 및 조석 간만의 차에 따라 진입 전 통제 여부 확인 필수</div>` },
-    sanyang:  { day:'TRACK 02', title:'🌲 산양큰엉곶 곶자왈 숲길', time:'15:30 – 16:30', body:`<div class="info-row"><span class="info-label">비용</span> 성인 8,000원</div><div class="info-row"><span class="info-label">특징</span> 숨골과 원시 수림이 그대로 보존된 곶자왈 숲속 숲길과 가공된 기차 레일 포토존</div>` },
-    foot:     { day:'TRACK 02', title:'🦶 1158족욕카페 함덕점 여정 마무리', time:'17:00 – 18:30', body:`<div class="info-row"><span class="info-label">체험</span> 함덕 바다 조망 족욕 테라피</div><div class="info-row"><span class="info-label">효과</span> 이틀간 누적된 발의 긴장을 풀어내어 일상 복귀 전 신체 리듬 회복 수행</div>` },
-    return:   { day:'TRACK 02', title:'🚗 차량 반납 프로세스 및 공항 입성', time:'18:30 – 19:30', body:`<div class="info-row"><span class="info-label">반납</span> 지정 한라렌트카 차고지 반납 완료 후 공항 이동 셔틀 연계</div><div class="info-row"><span class="info-label">정비</span> 수하물 위탁 및 공항 내부 처소에서 석식 해결</div>` },
-    return2:  { day:'TRACK 02', title:'✈ 귀경 항공기 탑승 및 해산', time:'21:15 – 22:30', body:`<div class="info-row"><span class="info-label">이동</span> 제주국제공항 출발 (21:15) → 김포국제공항 도착 (22:30)</div><div class="info-row"><span class="info-label">메모</span> 각자 소지품 분실에 각별히 유의하며 무사 귀가 진행</div>` },
+    flight:   { day:'DAY 01', title:'✈ 김포공항 발 제주행 항공기', time:'06:45 – 08:05', body:`<div class="info-row"><span class="info-label">출발지</span> 김포국제공항 06:45</div><div class="info-row"><span class="info-label">도착지</span> 제주국제공항 08:05</div><div class="info-row"><span class="info-label">유의사항</span> 항공기 수속 및 신분 확인 절차를 위해 최소 40분 전 공항 집결 필수.</div>` },
+    rentcar:  { day:'DAY 01', title:'🚗 제주한라렌트카 차량 인수', time:'08:30 – 09:00', body:`<div class="info-row"><span class="info-label">소재지</span> 제주시 다호길 126</div><div class="info-row"><span class="info-label">연락처</span> 064-711-9393</div><div class="info-row"><span class="info-label">안내</span> 공항 셔틀구역 5구역 11번 홈에서 셔틀버스를 이용하여 차고지로 이동합니다.</div>` },
+    woljeong: { day:'DAY 01', title:'🏖 월정리 해변 카페거리', time:'09:00 – 09:50', body:`<div class="info-row"><span class="info-label">위치</span> 제주 구좌읍 월정리 일대</div><div class="info-row"><span class="info-label">안내</span> 에메랄드빛 해안선을 배경으로 가벼운 사진 촬영 및 도보 산책 진행.</div>` },
+    maze:     { day:'DAY 01', title:'🌀 김녕미로공원 탐방', time:'10:00 – 10:50', body:`<div class="info-row"><span class="info-label">비용</span> 성인 기준 9,900원</div><div class="info-row"><span class="info-label">내용</span> 우리나라 최초의 랠란디 미로 정원으로 이루어진 힐링 생태 공원 코스.</div>` },
+    lunch1:   { day:'DAY 01', title:'🍽 달이뜨는식탁 오찬', time:'11:00 – 12:00', body:`<div class="info-row"><span class="info-label">예산</span> 평균 17,000원 선 지출 예정</div><div class="info-row"><span class="info-label">메뉴</span> 두툼한 흑돼지 돈가스와 파스타를 제공하는 감성 로컬 양식당.</div>` },
+    seongsan: { day:'DAY 01', title:'🌋 성산일출봉 지질 탐방', time:'12:30 – 13:30', body:`<div class="info-row"><span class="info-label">경로</span> 좌측 무료 정상 탐방로 코스 활용</div><div class="info-row"><span class="info-label">가치</span> 유네스코 세계자연유산으로 지정된 거대한 사발 모양의 분화구 절경 관람.</div>` },
+    railbike: { day:'DAY 01', title:'🚴 제주 레일바이크 철길 체험', time:'14:00 – 15:00', body:`<div class="info-row"><span class="info-label">비용</span> 팀당 70,000원 선 (예약 연계 완료)</div><div class="info-row"><span class="info-label">구간</span> 용눈이오름과 주변 목장지대를 편안하게 감상할 수 있는 자동 순환 철길 자전거.</div>` },
+    sangum:   { day:'DAY 01', title:'🌿 산굼부리 천연 분화구', time:'15:30 – 16:30', body:`<div class="info-row"><span class="info-label">비용</span> 대인 기준 7,000원</div><div class="info-row"><span class="info-label">특징</span> 세계적으로 드문 마르형 평지 분화구로 풍성한 생태 수림 조망 가능.</div>` },
+    olle:     { day:'DAY 01', title:'🏮 서귀포 매일올레시장 자유 탐방', time:'17:30 – 19:00', body:`<div class="info-row"><span class="info-label">내용</span> 개별 선호 품목에 맞춰 야시장 먹거리 구매 및 저녁 식사 자유 진행.</div>` },
+    accom:    { day:'DAY 01', title:'🏡 숙소 체크인 및 미팅', time:'19:30~', body:`<div class="info-row"><span class="info-label">처소</span> 독채 에어비앤비 예정</div><div class="info-row"><span class="info-label">공지</span> 숙소 호스트의 세부 체크인 비밀번호 및 주소 발급 즉시 최종 데이터 업데이트 예정.</div>` },
+    '1100':   { day:'DAY 02', title:'🏔 한라산 1100고지 고산 습지', time:'09:00 – 10:30', body:`<div class="info-row"><span class="info-label">코스</span> 나무 데크 순환로 도보 이동</div><div class="info-row"><span class="info-label">내용</span> 한라산 중턱 해발 1100m 고지에 형성된 특별한 람사르 습지 생태 체험.</div>` },
+    lunch2:   { day:'DAY 02', title:'🥗 도시정원 서귀포 오찬', time:'11:00 – 12:00', body:`<div class="info-row"><span class="info-label">식사</span> 자연 친화적인 공간 레이아웃에서 즐기는 깔끔한 정갈식.</div>` },
+    camellia: { day:'DAY 02', title:'🌸 카멜리아힐 동백 수목원', time:'12:00 – 13:30', body:`<div class="info-row"><span class="info-label">비용</span> 일반 대인 10,000원</div><div class="info-row"><span class="info-label">안내</span> 넓게 펼쳐진 수림 정원을 조용히 거닐며 사진 촬영 및 숲 힐링 진행.</div>` },
+    dragon:   { day:'DAY 02', title:'🌊 용머리 해안 사구 절벽 탐방', time:'14:00 – 15:00', body:`<div class="info-row"><span class="info-label">유의</span> 당일 파도 및 만조 통제 여부 유선 확인 필수</div><div class="info-row"><span class="info-label">내용</span> 수천만 년 동안 층층이 쌓인 해안 사구 절벽을 따라 걷는 경이로운 자연 코스.</div>` },
+    sanyang:  { day:'DAY 02', title:'🌲 산양큰엉곶 원시림 숲길', time:'15:30 – 16:30', body:`<div class="info-row"><span class="info-label">비용</span> 일반 대인 8,000원</div><div class="info-row"><span class="info-label">특징</span> 제주의 원시 허파인 곶자왈 내부를 안전하게 걸으며 감성 철길 포토존 활용.</div>` },
+    foot:     { day:'DAY 02', title:'🦶 1158족욕카페 여정 마무리', time:'17:00 – 18:30', body:`<div class="info-row"><span class="info-label">체험</span> 함덕 바다 뷰를 감상하는 따뜻한 아로마 족욕</div><div class="info-row"><span class="info-label">내용</span> 이틀간 도보 여정으로 피로해진 발과 하체를 풀고 공항으로 향하는 힐링 마침표.</div>` },
+    return:   { day:'DAY 02', title:'🚗 차량 반납 및 공항 입성', time:'18:30 – 19:30', body Indus: `<div class="info-row"><span class="info-label">인수처</span> 지정 한라렌트카 차고지 차량 반납</div><div class="info-row"><span class="info-label">연계</span> 전용 셔틀버스를 통해 제주국제공항 여객터미널로 정시 이동.</div>` },
+    return2:  { day:'DAY 02', title:'✈ 귀경 항공기 탑승 및 전체 해산', time:'21:15 – 22:30', body:`<div class="info-row"><span class="info-label">출발지</span> 제주국제공항 21:15</div><div class="info-row"><span class="info-label">도착지</span> 김포국제공항 22:30</div><div class="info-row"><span class="info-label">비고</span> 개인 짐 유실물이 없도록 다시 한번 캐리어를 정비하며 최종 해산.</div>` },
   };
 
   function openModal(key) {
@@ -653,19 +623,6 @@
       closeModalDirect();
     }
   }
-
-  document.addEventListener('DOMContentLoaded', () => {
-    const revealElements = document.querySelectorAll('.reveal');
-    const revealOnScroll = () => {
-      const triggerBottom = window.innerHeight * 0.88;
-      revealElements.forEach(el => {
-        const elTop = el.getBoundingClientRect().top;
-        if (elTop < triggerBottom) { el.classList.add('visible'); }
-      });
-    };
-    revealOnScroll();
-    window.addEventListener('scroll', revealOnScroll);
-  });
 </script>
 </body>
 </html>
