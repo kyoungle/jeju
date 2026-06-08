@@ -7,7 +7,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="제주, 은혜를 만나다">
   <meta property="og:description" content="일상을 벗어나 하나님이 주신 쉼을 누리는 제주 1박 2일 여행">
-  <meta property="og:image" content="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=d2c7abaf-f7d7-419f-8a85-02b0fbbb697d" />
+  <meta property="og:image" content="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=d2c7abaf-f7d7-419f-8a85-02b0fbbb697d"/>
   <meta property="og:url" content="https://kyoungle.github.io/jeju/">
 
   <!-- 트위터 -->
